@@ -3,66 +3,925 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Raziel Ofertas — Vitrine Oficial</title>
-<meta name="description" content="Vitrine oficial @razielofertas — Links verificados de afiliado.">
+<title>Raziel Ofertas — Vitrine Oficial de Ofertas Verificadas</title>
+<meta name="description" content="Raziel Ofertas (@razielofertas): ofertas verificadas com links oficiais de afiliado do Mercado Livre e Shopee.">
+<meta name="theme-color" content="#050b18">
 <style>
-  :root{--bg:#071310;--card:#0f241d;--line:#1e4739;--txt:#eefaf5;--muted:#93b8ab;--accent:#c8ff5a;--amber:#ffd166;}
-  *{box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}
-  body{margin:0;background:var(--bg);color:var(--txt);padding:20px 14px;display:flex;justify-content:center}
-  .wrap{width:100%;max-width:520px}
-  header{text-align:center;margin-bottom:18px}
-  h1{margin:0 0 6px;font-size:24px;color:var(--accent)}
-  .publi{display:inline-block;background:var(--accent);color:#081611;font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px;margin-bottom:8px}
-  .desc{font-size:12px;color:var(--muted);margin:0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}
-  .card.active{border-color:var(--accent)}
-  .tag{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase}
-  .tag.wait{color:var(--amber)}
-  h2{margin:6px 0;font-size:16px}
-  .price{font-size:14px;font-weight:700;color:#fff;margin:4px 0}
-  .note{font-size:12px;color:var(--muted);margin:6px 0 12px}
-  a.btn{display:block;text-align:center;background:var(--accent);color:#071310;text-decoration:none;font-weight:800;padding:12px;border-radius:10px}
-  button.btn-wait{width:100%;background:#1a2f28;color:var(--amber);border:1px solid var(--line);font-weight:700;padding:11px;border-radius:10px;cursor:not-allowed}
-  footer{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}
+  :root{
+    --bg:#050b18;
+    --surface:#0c1933;
+    --surface-2:#102245;
+    --border:rgba(56,189,248,.18);
+    --border-strong:rgba(6,214,242,.48);
+    --text:#f3f8ff;
+    --text-soft:#c8dcf5;
+    --muted:#8ba7cc;
+    --blue:#2563eb;
+    --cyan:#06d6f2;
+    --cyan-soft:#67e8f9;
+    --ml:#ffe600;
+    --shadow:0 22px 54px rgba(2,6,23,.62);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(920px 480px at 84% -4%, rgba(6,214,242,.2), transparent 62%),
+      radial-gradient(760px 440px at 10% 14%, rgba(37,99,235,.24), transparent 60%),
+      linear-gradient(180deg, #050b18 0%, #071226 52%, #040915 100%);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .container{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Barra superior de transparência */
+  .topbar{
+    background:rgba(5,11,24,.94);
+    border-bottom:1px solid rgba(56,189,248,.15);
+    padding:8px 0;
+    font-size:12px;
+  }
+  .topbar-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .publi-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-weight:800;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:#031320;
+    background:linear-gradient(90deg,#06d6f2,#67e8f9);
+    padding:4px 12px;
+    border-radius:999px;
+  }
+  .topbar-note{color:var(--muted);font-size:12px}
+
+  /* Header sticky */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:40;
+    background:rgba(5,11,24,.86);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:12px 0;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+  }
+  .brand-avatar{
+    width:44px;
+    height:44px;
+    border-radius:13px;
+    object-fit:cover;
+    border:1.5px solid var(--cyan);
+    box-shadow:0 0 18px rgba(6,214,242,.3);
+  }
+  .brand-title{
+    font-size:19px;
+    font-weight:850;
+    letter-spacing:-.02em;
+    line-height:1.1;
+  }
+  .brand-title span{color:var(--cyan)}
+  .brand-handle{font-size:12px;color:var(--muted);font-weight:600}
+  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-links a{
+    text-decoration:none;
+    font-size:13px;
+    font-weight:650;
+    color:var(--text-soft);
+    padding:8px 13px;
+    border-radius:10px;
+    transition:background .16s,color .16s;
+  }
+  .nav-links a:hover{background:rgba(56,189,248,.13);color:#fff}
+  .channel-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:11px;
+    font-weight:800;
+    color:var(--cyan-soft);
+    background:rgba(6,214,242,.1);
+    border:1px solid rgba(6,214,242,.32);
+    padding:6px 12px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .dot-live{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 8px var(--cyan);
+  }
+
+  /* HERO */
+  .hero{padding:34px 0 26px}
+  .hero-shell{
+    background:
+      radial-gradient(560px 360px at 88% 22%, rgba(6,214,242,.2), transparent 64%),
+      radial-gradient(520px 320px at 8% 92%, rgba(37,99,235,.22), transparent 64%),
+      linear-gradient(135deg, #0b1834 0%, #081329 55%, #061022 100%);
+    border:1px solid var(--border-strong);
+    border-radius:26px;
+    padding:34px 36px;
+    box-shadow:var(--shadow);
+    display:grid;
+    grid-template-columns:1.18fr .92fr;
+    gap:32px;
+    align-items:center;
+  }
+  .hero-kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    font-weight:750;
+    color:var(--cyan-soft);
+    background:rgba(6,214,242,.11);
+    border:1px solid rgba(6,214,242,.3);
+    padding:6px 13px;
+    border-radius:999px;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    margin:0 0 12px;
+    font-size:clamp(34px,4.5vw,50px);
+    line-height:1.06;
+    font-weight:900;
+    letter-spacing:-.03em;
+    background:linear-gradient(95deg,#ffffff 0%,#e0f2fe 56%,#38e8ff 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero-sub{
+    margin:0 0 22px;
+    font-size:16px;
+    color:var(--text-soft);
+    max-width:540px;
+  }
+  .hero-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+  }
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:850;
+    color:#031222;
+    background:linear-gradient(95deg,#06d6f2 0%,#38bdf8 55%,#67e8f9 100%);
+    padding:14px 25px;
+    border-radius:13px;
+    box-shadow:0 12px 28px rgba(6,214,242,.34);
+    transition:transform .16s,box-shadow .16s,filter .16s;
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 16px 34px rgba(6,214,242,.46);
+    filter:brightness(1.05);
+  }
+  .btn-secondary{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:700;
+    color:var(--text);
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(148,187,233,.28);
+    padding:13px 20px;
+    border-radius:13px;
+    transition:background .16s,border-color .16s;
+  }
+  .btn-secondary:hover{background:rgba(56,189,248,.13);border-color:var(--cyan)}
+  .trust-strip{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+  }
+  .trust-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(5,11,24,.58);
+    border:1px solid rgba(56,189,248,.16);
+    border-radius:12px;
+    padding:10px 12px;
+    font-size:12px;
+    color:var(--text-soft);
+    font-weight:650;
+  }
+  .trust-icon{width:19px;height:19px;flex:0 0 19px;color:var(--cyan)}
+
+  /* Mascote 3D original Raziel */
+  .mascot-card{
+    background:linear-gradient(160deg,rgba(16,34,69,.92),rgba(6,16,34,.96));
+    border:1px solid rgba(6,214,242,.38);
+    border-radius:22px;
+    padding:14px;
+    box-shadow:0 20px 44px rgba(2,8,24,.64), inset 0 1px 0 rgba(103,232,249,.22);
+  }
+  .mascot-frame{
+    border-radius:16px;
+    overflow:hidden;
+    border:1px solid rgba(56,189,248,.24);
+    background:#071326;
+    aspect-ratio:1/1;
+    max-height:340px;
+    margin:0 auto;
+  }
+  .mascot-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .mascot-bar{
+    margin-top:12px;
+    background:rgba(5,12,26,.82);
+    border:1px solid rgba(6,214,242,.26);
+    border-radius:12px;
+    padding:10px 13px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .mascot-bar strong{display:block;font-size:12.5px;color:#fff}
+  .mascot-bar span{display:block;font-size:11.5px;color:var(--cyan-soft)}
+  .mascot-pill{
+    font-size:11px;
+    font-weight:850;
+    color:#031320;
+    background:var(--cyan);
+    padding:4px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+
+  /* SEÇÕES */
+  .section{padding:24px 0}
+  .section-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+  }
+  .section-eyebrow{
+    font-size:11.5px;
+    font-weight:850;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--cyan);
+    margin-bottom:4px;
+  }
+  .section-title{
+    margin:0;
+    font-size:26px;
+    font-weight:850;
+    letter-spacing:-.02em;
+  }
+  .section-sub{margin:4px 0 0;font-size:14px;color:var(--muted)}
+
+  /* OFERTA EM DESTAQUE (PROTAGONISTA) */
+  .featured-card{
+    background:linear-gradient(135deg,#0d1e3e 0%,#09162e 60%,#0c2142 100%);
+    border:1.5px solid var(--border-strong);
+    border-radius:26px;
+    overflow:hidden;
+    box-shadow:0 24px 60px rgba(2,8,24,.68), 0 0 36px rgba(6,214,242,.1);
+    display:grid;
+    grid-template-columns:1fr 1.08fr;
+    align-items:stretch;
+  }
+  .featured-media-col{
+    background:linear-gradient(180deg,#0c1c39 0%,#08142b 100%);
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
+    border-right:1px solid rgba(56,189,248,.16);
+  }
+  .product-stage{
+    background:#ffffff;
+    border-radius:18px;
+    padding:14px;
+    aspect-ratio:1/1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 16px 34px rgba(2,8,23,.45);
+    border:1px solid rgba(255,255,255,.7);
+  }
+  .product-stage img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+  .photo-caption{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    font-size:12px;
+    color:var(--cyan-soft);
+    font-weight:650;
+  }
+  .featured-body{
+    padding:32px 34px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:18px;
+  }
+  .badges-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .badge-verified{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:11px;
+    font-weight:850;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:#031320;
+    background:linear-gradient(90deg,#06d6f2,#67e8f9);
+    padding:6px 12px;
+    border-radius:999px;
+  }
+  .badge-ml{
+    display:inline-flex;
+    align-items:center;
+    font-size:11px;
+    font-weight:850;
+    background:var(--ml);
+    color:#141a29;
+    padding:6px 12px;
+    border-radius:999px;
+  }
+  .badge-cat{
+    display:inline-flex;
+    align-items:center;
+    font-size:11px;
+    font-weight:750;
+    color:var(--cyan-soft);
+    background:rgba(56,189,248,.12);
+    border:1px solid rgba(56,189,248,.28);
+    padding:5px 11px;
+    border-radius:999px;
+  }
+  .featured-body h3{
+    margin:0 0 6px;
+    font-size:27px;
+    line-height:1.18;
+    font-weight:850;
+    letter-spacing:-.02em;
+  }
+  .store-meta{font-size:13.5px;color:var(--muted);font-weight:650;margin-bottom:16px}
+  .price-box{
+    background:rgba(5,11,24,.66);
+    border:1px solid rgba(6,214,242,.26);
+    border-radius:18px;
+    padding:18px 20px;
+    margin-bottom:16px;
+  }
+  .price-old-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .price-old{font-size:15px;color:var(--muted);text-decoration:line-through;font-weight:650}
+  .discount-pill{
+    font-size:11.5px;
+    font-weight:850;
+    color:#031320;
+    background:#38bdf8;
+    padding:4px 10px;
+    border-radius:999px;
+  }
+  .shipping-pill{
+    font-size:11.5px;
+    font-weight:750;
+    color:#67e8f9;
+    background:rgba(6,214,242,.12);
+    border:1px solid rgba(6,214,242,.3);
+    padding:4px 10px;
+    border-radius:999px;
+  }
+  .price-main{
+    font-size:42px;
+    font-weight:900;
+    letter-spacing:-.03em;
+    color:#fff;
+    line-height:1.05;
+  }
+  .price-disclaimer{font-size:12px;color:var(--muted);margin-top:8px}
+  .specs-list{
+    list-style:none;
+    margin:0 0 18px;
+    padding:0;
+    display:grid;
+    gap:8px;
+  }
+  .specs-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    font-size:13.5px;
+    color:var(--text-soft);
+  }
+  .spec-check{
+    color:var(--cyan);
+    font-weight:900;
+    line-height:1.3;
+  }
+  .cta-buy{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:900;
+    letter-spacing:.02em;
+    color:#031222;
+    background:linear-gradient(95deg,#06d6f2 0%,#38bdf8 52%,#67e8f9 100%);
+    padding:17px 22px;
+    border-radius:14px;
+    box-shadow:0 14px 34px rgba(6,214,242,.36);
+    transition:transform .16s,box-shadow .16s,filter .16s;
+  }
+  .cta-buy:hover{
+    transform:translateY(-2px);
+    box-shadow:0 18px 40px rgba(6,214,242,.48);
+    filter:brightness(1.06);
+  }
+  .cta-subnote{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:10px;
+  }
+
+  /* Estado fail-closed para canais sem link ainda validado */
+  .channel-wait-card{
+    background:linear-gradient(135deg,#0c1b36,#08142a);
+    border:1px dashed rgba(6,214,242,.42);
+    border-radius:22px;
+    padding:34px 28px;
+    text-align:center;
+  }
+  .channel-wait-card h3{margin:0 0 8px;font-size:21px;font-weight:800}
+  .channel-wait-card p{margin:0 auto;max-width:560px;font-size:14px;color:var(--text-soft)}
+
+  /* FAIXA DE CATEGORIAS MONITORADAS (SEM PRODUTOS BLOQUEADOS) */
+  .cats-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+  }
+  .cat-card{
+    background:linear-gradient(180deg,#0d1c38 0%,#09152b 100%);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px 22px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .cat-card.has-active{
+    border-color:var(--border-strong);
+    box-shadow:0 12px 30px rgba(6,214,242,.12);
+  }
+  .cat-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .cat-card h3{margin:0;font-size:17px;font-weight:800}
+  .cat-pill{
+    font-size:11px;
+    font-weight:800;
+    padding:4px 10px;
+    border-radius:999px;
+  }
+  .cat-pill.ok{background:rgba(6,214,242,.16);color:var(--cyan-soft);border:1px solid rgba(6,214,242,.35)}
+  .cat-pill.curadoria{background:rgba(148,187,233,.08);color:var(--muted);border:1px solid rgba(148,187,233,.2)}
+  .cat-card p{margin:0;font-size:13px;color:var(--muted)}
+
+  /* CREDIBILIDADE */
+  .cred-card{
+    background:linear-gradient(135deg,rgba(12,26,54,.94),rgba(7,16,34,.98));
+    border:1px solid var(--border-strong);
+    border-radius:22px;
+    padding:26px 28px;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:20px;
+    align-items:center;
+  }
+  .cred-icon-wrap{
+    width:56px;
+    height:56px;
+    border-radius:16px;
+    background:rgba(6,214,242,.12);
+    border:1px solid rgba(6,214,242,.36);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--cyan);
+  }
+  .cred-card h3{margin:0 0 6px;font-size:18px;font-weight:850}
+  .cred-card p{margin:0 0 6px;font-size:13.5px;color:var(--text-soft)}
+  .cred-card p:last-child{margin-bottom:0;font-size:12.5px;color:var(--muted)}
+
+  /* RODAPÉ */
+  .site-footer{
+    margin-top:24px;
+    border-top:1px solid var(--border);
+    background:rgba(4,9,20,.92);
+    padding:22px 0 30px;
+  }
+  .footer-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13.5px;
+    color:var(--text-soft);
+    font-weight:750;
+  }
+  .footer-brand img{
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    border:1px solid rgba(6,214,242,.45);
+    object-fit:cover;
+  }
+  .footer-meta{font-size:12px;color:var(--muted)}
+
+  /* RESPONSIVO */
+  @media (max-width: 960px){
+    .hero-shell{grid-template-columns:1fr;padding:24px 20px;gap:22px}
+    .mascot-card{max-width:360px;width:100%;margin:0 auto}
+    .featured-card{grid-template-columns:1fr}
+    .featured-media-col{border-right:none;border-bottom:1px solid rgba(56,189,248,.16)}
+    .cats-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width: 620px){
+    .container{padding:0 14px}
+    .topbar-note{display:none}
+    .hero{padding:18px 0 14px}
+    .hero-shell{padding:20px 16px;border-radius:20px}
+    .hero h1{font-size:31px}
+    .hero-sub{font-size:14.5px}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .btn-primary,.btn-secondary{width:100%}
+    .trust-strip{grid-template-columns:1fr}
+    .mascot-frame{max-height:280px}
+    .featured-media-col{padding:16px}
+    .featured-body{padding:20px 18px}
+    .featured-body h3{font-size:21px}
+    .price-main{font-size:34px}
+    .cred-card{grid-template-columns:1fr;padding:20px 18px;gap:14px}
+    .section-title{font-size:22px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="publi">PUBLICIDADE | LINKS DE AFILIADO OFICIAIS</div>
-    <h1>@razielofertas</h1>
-    <p class="desc">Achadinhos verificados com transparência. Preços e estoques sujeitos à loja oficial. Podemos receber comissão por compras qualificadas sem custo adicional para você.</p>
-  </header>
-  <main id="list"></main>
-  <footer id="foot">Vitrine oficial @razielofertas</footer>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span class="publi-pill">Publicidade | Links de afiliado oficiais</span>
+    <span class="topbar-note">Podemos receber comissão por compras qualificadas, sem custo adicional para você.</span>
+  </div>
 </div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#topo">
+      <img class="brand-avatar" src="assets/raziel-avatar-original.jpg" alt="Mascote oficial Raziel Ofertas" width="44" height="44">
+      <div>
+        <div class="brand-title">Raziel <span>Ofertas</span></div>
+        <div class="brand-handle">@razielofertas · Curadoria oficial</div>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Navegação da vitrine">
+      <a href="#ofertas-verificadas">Oferta em destaque</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#transparencia">Transparência</a>
+    </nav>
+    <div class="channel-badge" id="channelBadge"><span class="dot-live"></span><span>Canal: IG</span></div>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-shell">
+        <div>
+          <div class="hero-kicker">Vitrine Oficial · Links de Afiliado Verificados</div>
+          <h1>Raziel Ofertas</h1>
+          <p class="hero-sub">Somente ofertas verificadas com foto oficial do anúncio e link oficial de afiliado. Você confere aqui e compra diretamente na loja oficial com total transparência.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#ofertas-verificadas">Ver ofertas verificadas <span>→</span></a>
+            <a class="btn-secondary" href="#transparencia">Como funciona</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+              <span>Links oficiais auditados</span>
+            </div>
+            <div class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <span>Preços conferidos na loja</span>
+            </div>
+            <div class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/></svg>
+              <span>Zero custo adicional</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="mascot-card" aria-label="Mascote oficial Raziel">
+          <div class="mascot-frame">
+            <img src="assets/raziel-mascote-original.jpg" alt="Mascote 3D oficial do Raziel analisando ofertas em seu escritório holográfico" width="760" height="760">
+          </div>
+          <div class="mascot-bar">
+            <div>
+              <strong>Raziel · Curadoria Oficial</strong>
+              <span id="mascotSummary">Oferta verificada disponível hoje</span>
+            </div>
+            <span class="mascot-pill">ATIVO</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ofertas-verificadas">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Oferta em destaque</div>
+          <h2 class="section-title">Ofertas Validadas</h2>
+          <p class="section-sub">Exibimos apenas produtos com link oficial de afiliado conferido e foto oficial do anúncio.</p>
+        </div>
+      </div>
+      <div id="offersSlot"></div>
+    </div>
+  </section>
+
+  <section class="section" id="categorias">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Curadoria por departamento</div>
+          <h2 class="section-title">Categorias Monitoradas</h2>
+          <p class="section-sub">Novos produtos só entram no catálogo após validação do link oficial, estoque e foto do anúncio.</p>
+        </div>
+      </div>
+      <div class="cats-grid" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="transparencia">
+    <div class="container">
+      <div class="cred-card">
+        <div class="cred-icon-wrap" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5.5-3.8 9.7-8 11-4.2-1.3-8-5.5-8-11V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div>
+          <h3>Publicidade | Links de afiliado oficiais</h3>
+          <p><strong>Podemos receber comissão por compras qualificadas, sem custo adicional para você.</strong></p>
+          <p>Os preços, descontos, condições de frete e disponibilidade de estoque são definidos exclusivamente pela loja oficial e podem mudar sem aviso prévio. Todas as compras são concluídas diretamente no ambiente seguro do Mercado Livre ou da Shopee.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/raziel-avatar-original.jpg" alt="Raziel" width="34" height="34">
+      <span>Raziel Ofertas (@razielofertas)</span>
+    </div>
+    <div class="footer-meta" id="footerMeta">@razielofertas · Canal: IG · Publicidade | Links de afiliado oficiais</div>
+  </div>
+</footer>
+
 <script>
 const ITEMS = [
-  {name:"Kit 10 Sacos a Vácuo 50x60 cm + Bomba Manual (Loja Oficial Ligeiro)",platform:"Mercado Livre",price:"R$ 42,90 (45% OFF + Frete grátis observado em 05/12/2026)",note:"Reduz volume (não peso). Confira limites da sua bagagem.",ready:true,links:{ig:"https://meli.la/1AGVw4c",tt:null,sh:null}},
-  {name:"Luminária Projetor Astronauta Galáxia com Controle Remoto",platform:"Shopee Brasil",price:"Em validação oficial",note:"Disponível assim que o link oficial de afiliado for validado.",ready:false,links:{ig:null,tt:null,sh:null}},
-  {name:"Bolsa de Praia com Compartimento Térmico Cooler 2 em 1",platform:"Shopee Brasil",price:"Em validação oficial",note:"Disponível assim que o link oficial de afiliado for validado.",ready:false,links:{ig:null,tt:null,sh:null}},
-  {name:"Mini Ventilador Portátil Turbo 6000mAh Display Digital",platform:"Mercado Livre",price:"Em validação oficial",note:"Disponível assim que o link oficial de afiliado for validado.",ready:false,links:{ig:null,tt:null,sh:null}},
-  {name:"Copo Térmico Inox 473 ml com Tampa e Abridor",platform:"Shopee Brasil",price:"Em validação oficial",note:"Disponível assim que o link oficial de afiliado for validado.",ready:false,links:{ig:null,tt:null,sh:null}},
-  {name:"Travesseiro de Pescoço para Viagem Viscoelástico",platform:"Shopee Brasil",price:"Em validação oficial",note:"Disponível assim que o link oficial de afiliado for validado.",ready:false,links:{ig:null,tt:null,sh:null}}
+  {
+    id: "kit-ligeiro-ml",
+    name: "Kit 10 Sacos a Vácuo 50x60 cm + Bomba Manual",
+    store: "Loja Oficial Ligeiro",
+    platform: "Mercado Livre",
+    category: "Casa e organização",
+    image: "assets/kit-ligeiro-oficial.jpg",
+    imageAlt: "Foto oficial do anúncio Kit 10 Sacos a Vácuo 50x60 cm com Bomba Manual Loja Oficial Ligeiro",
+    price: "R$ 42,90",
+    oldPrice: "R$ 78,90",
+    discount: "45% OFF",
+    shipping: "Frete grátis",
+    priceMeta: "Preço e frete observados em 05/12/2026 no anúncio oficial · sujeitos à loja",
+    specs: [
+      "10 sacos organizadores a vácuo 50×60 cm + bomba manual inclusa",
+      "Indicado para roupas, casacos, edredom solteiro, viagem e armazenamento",
+      "Reduz volume (não altera o peso). Confira os limites da sua bagagem."
+    ],
+    ready: true,
+    links: {
+      ig: "https://meli.la/1AGVw4c",
+      tt: null,
+      sh: null
+    }
+  },
+  {
+    id: "astronauta-shopee",
+    name: "Luminária Projetor Astronauta Galáxia",
+    category: "Tecnologia",
+    ready: false,
+    links: { ig: null, tt: null, sh: null }
+  },
+  {
+    id: "ventilador-ml",
+    name: "Mini Ventilador Portátil Turbo 6000mAh",
+    category: "Tecnologia",
+    ready: false,
+    links: { ig: null, tt: null, sh: null }
+  },
+  {
+    id: "bolsa-termica-shopee",
+    name: "Bolsa de Praia com Cooler Térmico 2 em 1",
+    category: "Utilidades",
+    ready: false,
+    links: { ig: null, tt: null, sh: null }
+  },
+  {
+    id: "copo-termico-shopee",
+    name: "Copo Térmico Inox 473 ml com Tampa e Abridor",
+    category: "Utilidades",
+    ready: false,
+    links: { ig: null, tt: null, sh: null }
+  },
+  {
+    id: "travesseiro-shopee",
+    name: "Travesseiro de Pescoço para Viagem Viscoelástico",
+    category: "Utilidades",
+    ready: false,
+    links: { ig: null, tt: null, sh: null }
+  }
 ];
-const rawSrc = (new URLSearchParams(location.search).get('src') || 'ig').toLowerCase();
-const src = ['ig','tt','sh'].includes(rawSrc) ? rawSrc : 'ig';
-const root = document.getElementById('list');
-for (const p of ITEMS) {
-  const url = p.links[src];
-  const open = Boolean(p.ready && url);
-  const el = document.createElement('section');
-  el.className = 'card' + (open ? ' active' : '');
-  el.innerHTML = `<div class="tag ${open ? '' : 'wait'}">${p.platform} · ${open ? 'OFERTA VERIFICADA' : 'EM BREVE'}</div>
-    <h2>${p.name}</h2>
-    <div class="price">${p.price}</div>
-    <div class="note">${p.note}</div>
-    ${open
-      ? `<a class="btn" href="${url}" target="_blank" rel="noopener noreferrer sponsored">CONFERIR OFERTA OFICIAL</a>`
-      : `<button class="btn-wait" disabled>LINK OFICIAL EM VALIDAÇÃO</button>`}`;
-  root.appendChild(el);
+
+const rawSrc = (new URLSearchParams(location.search).get("src") || "ig").toLowerCase();
+const src = ["ig", "tt", "sh"].includes(rawSrc) ? rawSrc : "ig";
+const CHANNEL_LABELS = { ig: "IG", tt: "TT", sh: "SH" };
+
+function isValidatedForChannel(item) {
+  const url = item.links && item.links[src];
+  return Boolean(item.ready && typeof url === "string" && /^https:\/\//.test(url));
 }
-document.getElementById('foot').textContent = `@razielofertas · Canal: ${src.toUpperCase()} · Publicidade de afiliado`;
+
+function renderOffers() {
+  const slot = document.getElementById("offersSlot");
+  const activeItems = ITEMS.filter(isValidatedForChannel);
+
+  if (!activeItems.length) {
+    slot.innerHTML = `
+      <div class="channel-wait-card">
+        <h3>Ofertas deste canal em validação oficial</h3>
+        <p>Para preservar o rastreamento separado por plataforma e exibir apenas links oficiais verificados, nenhuma oferta está ativa para o canal <strong>${CHANNEL_LABELS[src]}</strong> no momento.</p>
+      </div>`;
+    return;
+  }
+
+  slot.innerHTML = activeItems.map(item => {
+    const url = item.links[src];
+    const specsHtml = (item.specs || []).map(s => `<li><span class="spec-check">✓</span><span>${s}</span></li>`).join("");
+    return `
+      <article class="featured-card" data-product-id="${item.id}">
+        <div class="featured-media-col">
+          <div class="product-stage">
+            <img src="${item.image}" alt="${item.imageAlt}" width="900" height="900" loading="eager">
+          </div>
+          <div class="photo-caption">Foto oficial do anúncio · ${item.store} (${item.platform})</div>
+        </div>
+        <div class="featured-body">
+          <div>
+            <div class="badges-row">
+              <span class="badge-verified">✓ Oferta verificada</span>
+              <span class="badge-ml">${item.platform}</span>
+              <span class="badge-cat">${item.category}</span>
+            </div>
+            <h3>${item.name}</h3>
+            <div class="store-meta">${item.store} · ${item.platform}</div>
+            <div class="price-box">
+              <div class="price-old-row">
+                <span class="price-old">${item.oldPrice}</span>
+                <span class="discount-pill">${item.discount}</span>
+                <span class="shipping-pill">${item.shipping}</span>
+              </div>
+              <div class="price-main">${item.price}</div>
+              <div class="price-disclaimer">${item.priceMeta}</div>
+            </div>
+            <ul class="specs-list">${specsHtml}</ul>
+          </div>
+          <div>
+            <a class="cta-buy" href="${url}" target="_blank" rel="noopener noreferrer sponsored">CONFERIR NO MERCADO LIVRE <span>→</span></a>
+            <div class="cta-subnote">Abre o anúncio oficial no ${item.platform} · Link de afiliado verificado (Canal ${CHANNEL_LABELS[src]})</div>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function renderCategories() {
+  const activeItems = ITEMS.filter(isValidatedForChannel);
+  const categories = [
+    { name: "Casa e organização", desc: "Soluções práticas para otimizar espaço em casa e em viagens." },
+    { name: "Tecnologia", desc: "Acessórios e eletrônicos liberados somente após validação oficial." },
+    { name: "Utilidades", desc: "Itens de uso diário verificados na loja oficial antes da publicação." }
+  ];
+  const grid = document.getElementById("categoriesGrid");
+  grid.innerHTML = categories.map(cat => {
+    const count = activeItems.filter(p => p.category === cat.name).length;
+    return `
+      <div class="cat-card ${count ? "has-active" : ""}">
+        <div class="cat-top">
+          <h3>${cat.name}</h3>
+          <span class="cat-pill ${count ? "ok" : "curadoria"}">${count ? `${count} ativa` : "Em curadoria"}</span>
+        </div>
+        <p>${cat.desc}</p>
+      </div>`;
+  }).join("");
+}
+
+function init() {
+  const activeCount = ITEMS.filter(isValidatedForChannel).length;
+  document.getElementById("channelBadge").innerHTML = `<span class="dot-live"></span><span>Canal: ${CHANNEL_LABELS[src]}</span>`;
+  document.getElementById("mascotSummary").textContent = activeCount
+    ? `${activeCount} oferta verificada ativa no canal ${CHANNEL_LABELS[src]}`
+    : `Canal ${CHANNEL_LABELS[src]} em validação oficial`;
+  document.getElementById("footerMeta").textContent = `@razielofertas · Canal: ${CHANNEL_LABELS[src]} · Publicidade | Links de afiliado oficiais`;
+  renderOffers();
+  renderCategories();
+}
+
+init();
 </script>
 </body>
 </html>
