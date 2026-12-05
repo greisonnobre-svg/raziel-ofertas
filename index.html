@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raziel Ofertas — Vitrine Oficial</title>
+<meta name="description" content="Vitrine oficial @razielofertas — Links verificados de afiliado.">
+<style>
+  :root{--bg:#071310;--card:#0f241d;--line:#1e4739;--txt:#eefaf5;--muted:#93b8ab;--accent:#c8ff5a;--amber:#ffd166;}
+  *{box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--txt);padding:20px 14px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:520px}
+  header{text-align:center;margin-bottom:18px}
+  h1{margin:0 0 6px;font-size:24px;color:var(--accent)}
+  .publi{display:inline-block;background:var(--accent);color:#081611;font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+  .desc{font-size:12px;color:var(--muted);margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}
+  .card.active{border-color:var(--accent)}
+  .tag{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase}
+  .tag.wait{color:var(--amber)}
+  h2{margin:6px 0;font-size:16px}
+  .price{font-size:14px;font-weight:700;color:#fff;margin:4px 0}
+  .note{font-size:12px;color:var(--muted);margin:6px 0 12px}
+  a.btn{display:block;text-align:center;background:var(--accent);color:#071310;text-decoration:none;font-weight:800;padding:12px;border-radius:10px}
+  button.btn-wait{width:100%;background:#1a2f28;color:var(--amber);border:1px solid var(--line);font-weight:700;padding:11px;border-radius:10px;cursor:not-allowed}
+  footer{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="publi">PUBLICIDADE | LINKS DE AFILIADO OFICIAIS</div>
+    <h1>@razielofertas</h1>
+    <p class="desc">Achadinhos verificados com transparência. Preços e estoques sujeitos à loja oficial. Podemos receber comissão por compras qualificadas sem custo adicional para você.</p>
+  </header>
+  <main id="list"></main>
+  <footer id="foot">Vitrine oficial @razielofertas</footer>
+</div>
+<script>
+const ITEMS = [
+  {name:"Kit 10 Sacos a Vácuo 50x60 cm + Bomba Manual (Loja Oficial Ligeiro)",platform:"Mercado Livre",price:"R$ 42,90 (45% OFF + Frete grátis observado em 05/12/2026)",note:"Reduz volume (não peso). Confira limites da sua bagagem.",ready:true,links:{ig:"https://meli.la/1AGVw4c",tt:null,sh:null}},
+  {name:"Luminária Projetor Astronauta Galáxia com Controle Remoto",platform:"Shopee Brasil",price:"Em validação oficial",note:"Disponível assim que o link oficial de afiliado for validado.",ready:false,links:{ig:null,tt:null,sh:null}},
+  {name:"Bolsa de Praia com Compartimento Térmico Cooler 2 em 1",platform:"Shopee Brasil",price:"Em validação oficial",note:"Disponível assim que o link oficial de afiliado for validado.",ready:false,links:{ig:null,tt:null,sh:null}},
+  {name:"Mini Ventilador Portátil Turbo 6000mAh Display Digital",platform:"Mercado Livre",price:"Em validação oficial",note:"Disponível assim que o link oficial de afiliado for validado.",ready:false,links:{ig:null,tt:null,sh:null}},
+  {name:"Copo Térmico Inox 473 ml com Tampa e Abridor",platform:"Shopee Brasil",price:"Em validação oficial",note:"Disponível assim que o link oficial de afiliado for validado.",ready:false,links:{ig:null,tt:null,sh:null}},
+  {name:"Travesseiro de Pescoço para Viagem Viscoelástico",platform:"Shopee Brasil",price:"Em validação oficial",note:"Disponível assim que o link oficial de afiliado for validado.",ready:false,links:{ig:null,tt:null,sh:null}}
+];
+const rawSrc = (new URLSearchParams(location.search).get('src') || 'ig').toLowerCase();
+const src = ['ig','tt','sh'].includes(rawSrc) ? rawSrc : 'ig';
+const root = document.getElementById('list');
+for (const p of ITEMS) {
+  const url = p.links[src];
+  const open = Boolean(p.ready && url);
+  const el = document.createElement('section');
+  el.className = 'card' + (open ? ' active' : '');
+  el.innerHTML = `<div class="tag ${open ? '' : 'wait'}">${p.platform} · ${open ? 'OFERTA VERIFICADA' : 'EM BREVE'}</div>
+    <h2>${p.name}</h2>
+    <div class="price">${p.price}</div>
+    <div class="note">${p.note}</div>
+    ${open
+      ? `<a class="btn" href="${url}" target="_blank" rel="noopener noreferrer sponsored">CONFERIR OFERTA OFICIAL</a>`
+      : `<button class="btn-wait" disabled>LINK OFICIAL EM VALIDAÇÃO</button>`}`;
+  root.appendChild(el);
+}
+document.getElementById('foot').textContent = `@razielofertas · Canal: ${src.toUpperCase()} · Publicidade de afiliado`;
+</script>
+</body>
+</html>
