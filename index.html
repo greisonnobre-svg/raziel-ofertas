@@ -205,8 +205,17 @@
   .cta-buy:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(6,214,242,.48);filter:brightness(1.06)}
   .cta-subnote{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
 
-  /* FILTROS E CATÁLOGO */
-  .filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  /* FILTROS, BUSCA E CATÁLOGO (ESCALÁVEL ATÉ 30+ ITENS) */
+  .catalog-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .search-input{
+    min-width:240px;flex:0 1 300px;
+    background:rgba(12,25,51,.9);color:var(--text);
+    border:1px solid var(--border);border-radius:999px;
+    padding:10px 16px;font-family:inherit;font-size:13px;outline:none;transition:border-color .16s;
+  }
+  .search-input::placeholder{color:var(--muted)}
+  .search-input:focus{border-color:var(--cyan)}
   .filter-btn{
     appearance:none;border:1px solid var(--border);background:rgba(12,25,51,.88);color:var(--text-soft);
     font-family:inherit;font-size:13px;font-weight:750;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .16s;
@@ -392,7 +401,10 @@
           <p class="section-sub">Todos os produtos exibidos possuem foto oficial do anúncio, estoque verificado e link comissionado ativo.</p>
         </div>
       </div>
-      <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filtrar por categoria"></div>
+      <div class="catalog-controls">
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filtrar por categoria"></div>
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar produto na vitrine..." aria-label="Buscar produto na vitrine">
+      </div>
       <div class="grid" id="catalogGrid"></div>
     </div>
   </section>
@@ -426,96 +438,184 @@
 <script>
 const ITEMS = [
   {
-    id: "kit-ligeiro-ml",
-    featured: true,
-    name: "Kit 10 Sacos a Vácuo 50x60 cm + Bomba Manual",
-    store: "Loja Oficial Ligeiro · FULL",
-    platform: "Mercado Livre",
-    category: "Casa e organização",
-    image: "assets/kit-ligeiro-oficial.jpg",
-    imageAlt: "Foto oficial do anúncio Kit 10 Sacos a Vácuo 50x60 cm com Bomba Manual Loja Oficial Ligeiro",
-    price: "R$ 42,90",
-    oldPrice: "R$ 78,90",
-    discount: "45% OFF",
-    shipping: "Frete grátis",
-    rating: "4.9 ★ · +5 mil vendidos",
-    priceMeta: "Observado em 05/12/2026 no anúncio oficial · sujeito à loja",
-    specs: [
+    "id": "kit-ligeiro-ml",
+    "featured": true,
+    "name": "Kit 10 Sacos a Vácuo 50x60 cm + Bomba Manual",
+    "store": "Loja Oficial Ligeiro · FULL",
+    "platform": "Mercado Livre",
+    "category": "Casa e organização",
+    "image": "assets/kit-ligeiro-oficial.jpg",
+    "imageAlt": "Foto oficial do anúncio Kit 10 Sacos a Vácuo 50x60 cm com Bomba Manual Loja Oficial Ligeiro",
+    "price": "R$ 42,90",
+    "oldPrice": "R$ 78,90",
+    "discount": "45% OFF",
+    "shipping": "Frete grátis",
+    "rating": "4.9 ★ · +5 mil vendidos",
+    "priceMeta": "Observado em 05/12/2026 no anúncio oficial · sujeito à loja",
+    "specs": [
       "10 sacos organizadores a vácuo 50×60 cm + bomba manual inclusa",
       "Indicado para roupas, casacos, edredom solteiro, viagem e armazenamento",
       "Reduz volume (não altera o peso). Confira os limites da sua bagagem."
     ],
-    ready: true,
-    links: {
-      ig: "https://meli.la/1AGVw4c",
-      tt: "https://meli.la/1PqWR6c",
-      sh: null
+    "ready": true,
+    "links": {
+      "ig": "https://meli.la/1AGVw4c",
+      "tt": "https://meli.la/1PqWR6c",
+      "sh": null
     }
   },
   {
-    id: "garrafa-termica-1l-ml",
-    featured: false,
-    name: "Garrafa Térmica 1 Litro Aço Inox 304 com Alça Paracord",
-    store: "MODUS SPORT · FULL",
-    platform: "Mercado Livre",
-    category: "Utilidades",
-    image: "assets/garrafa-oficial.jpg",
-    imageAlt: "Foto oficial do anúncio Garrafa Térmica 1000ml Aço Inox 304 preta com alça paracord",
-    price: "R$ 69,99",
-    oldPrice: "",
-    discount: "33% OFF",
-    shipping: "FULL",
-    rating: "4.9 ★ (2.326) · +10 mil vendidos",
-    priceMeta: "Aço Inox 304 · Gelo até 18h / Quente até 12h (observado em 05/12/2026; sujeito à loja).",
-    ready: true,
-    links: {
-      ig: "https://meli.la/24CpGax",
-      tt: "https://meli.la/1F9QUAW",
-      sh: null
+    "id": "garrafa-termica-1l-ml",
+    "featured": false,
+    "name": "Garrafa Térmica 1 Litro Aço Inox 304 com Alça Paracord",
+    "store": "MODUS SPORT · FULL",
+    "platform": "Mercado Livre",
+    "category": "Utilidades",
+    "image": "assets/garrafa-oficial.jpg",
+    "imageAlt": "Foto oficial do anúncio Garrafa Térmica 1000ml Aço Inox 304 preta com alça paracord",
+    "price": "R$ 69,99",
+    "oldPrice": "",
+    "discount": "33% OFF",
+    "shipping": "FULL",
+    "rating": "4.9 ★ (2.326) · +10 mil vendidos",
+    "priceMeta": "Aço Inox 304 · Gelo até 18h / Quente até 12h (observado em 05/12/2026; sujeito à loja).",
+    "ready": true,
+    "links": {
+      "ig": "https://meli.la/24CpGax",
+      "tt": "https://meli.la/1F9QUAW",
+      "sh": null
     }
   },
   {
-    id: "ventilador-ml",
-    featured: false,
-    name: "Basike Mini Ventilador Portátil Turbo 6000mAh Display LED",
-    store: "MercadoLíder Platinum · FULL",
-    platform: "Mercado Livre",
-    category: "Tecnologia",
-    image: "assets/ventilador-oficial.jpg",
-    imageAlt: "Foto oficial do anúncio Basike Mini Ventilador Portátil 6000mAh 18000 RPM com display LED",
-    price: "R$ 78,89",
-    oldPrice: "",
-    discount: "35% OFF",
-    shipping: "FULL",
-    rating: "4.7 ★ (716) · +1 mil vendidos",
-    priceMeta: "6000mAh USB-C · 18000 RPM · Display digital (observado em 05/12/2026; sujeito à loja).",
-    ready: true,
-    links: {
-      ig: "https://meli.la/2zZf7Qz",
-      tt: "https://meli.la/1HTbedH",
-      sh: null
+    "id": "ventilador-ml",
+    "featured": false,
+    "name": "Basike Mini Ventilador Portátil Turbo 6000mAh Display LED",
+    "store": "MercadoLíder Platinum · FULL",
+    "platform": "Mercado Livre",
+    "category": "Tecnologia",
+    "image": "assets/ventilador-oficial.jpg",
+    "imageAlt": "Foto oficial do anúncio Basike Mini Ventilador Portátil 6000mAh 18000 RPM com display LED",
+    "price": "R$ 78,89",
+    "oldPrice": "",
+    "discount": "35% OFF",
+    "shipping": "FULL",
+    "rating": "4.7 ★ (716) · +1 mil vendidos",
+    "priceMeta": "6000mAh USB-C · 18000 RPM · Display digital (observado em 05/12/2026; sujeito à loja).",
+    "ready": true,
+    "links": {
+      "ig": "https://meli.la/2zZf7Qz",
+      "tt": "https://meli.la/1HTbedH",
+      "sh": null
     }
   },
   {
-    id: "mini-processador-ml",
-    featured: false,
-    name: "Mini Processador Elétrico Triturador USB 250 ml",
-    store: "LINTECH · FULL",
-    platform: "Mercado Livre",
-    category: "Utilidades",
-    image: "assets/processador-oficial.jpg",
-    imageAlt: "Foto oficial do anúncio Mini Processador Elétrico Triturador de Alho USB 250ml",
-    price: "R$ 26,05",
-    oldPrice: "",
-    discount: "",
-    shipping: "FULL",
-    rating: "4.2 ★ (2.271) · +10 mil vendidos",
-    priceMeta: "Recarregável USB · 250 ml para alho e temperos (observado em 05/12/2026; sujeito à loja).",
-    ready: true,
-    links: {
-      ig: "https://meli.la/1dpz2jF",
-      tt: "https://meli.la/2kyvT9g",
-      sh: null
+    "id": "mini-processador-ml",
+    "featured": false,
+    "name": "Mini Processador Elétrico Triturador USB 250 ml",
+    "store": "LINTECH · FULL",
+    "platform": "Mercado Livre",
+    "category": "Utilidades",
+    "image": "assets/processador-oficial.jpg",
+    "imageAlt": "Foto oficial do anúncio Mini Processador Elétrico Triturador de Alho USB 250ml",
+    "price": "R$ 26,05",
+    "oldPrice": "",
+    "discount": "",
+    "shipping": "FULL",
+    "rating": "4.2 ★ (2.271) · +10 mil vendidos",
+    "priceMeta": "Recarregável USB · 250 ml para alho e temperos (observado em 05/12/2026; sujeito à loja).",
+    "ready": true,
+    "links": {
+      "ig": "https://meli.la/1dpz2jF",
+      "tt": "https://meli.la/2kyvT9g",
+      "sh": null
+    }
+  },
+  {
+    "id": "potes-hermeticos-seiri-ml",
+    "featured": false,
+    "name": "Kit 10 Potes Herméticos de Vidro com Tampa de Bambu Seiri",
+    "store": "Loja Oficial Seiri · FULL",
+    "platform": "Mercado Livre",
+    "category": "Casa e organização",
+    "image": "assets/potes-hermeticos-oficial.jpg",
+    "imageAlt": "Foto oficial do anúncio Kit 10 Potes Herméticos de Vidro Tampa Bambu Seiri",
+    "price": "R$ 135,99",
+    "oldPrice": "",
+    "discount": "34% OFF",
+    "shipping": "Frete grátis",
+    "rating": "4.8 ★ (9.861) · +10 mil vendidos",
+    "priceMeta": "Vidro com tampa de bambu para mantimentos (observado em 05/12/2026; sujeito à loja).",
+    "ready": true,
+    "links": {
+      "ig": "https://meli.la/2V8mvSy",
+      "tt": "https://meli.la/1cnjLet",
+      "sh": null
+    }
+  },
+  {
+    "id": "powerbank-i2go-ml",
+    "featured": false,
+    "name": "Power Bank Turbo i2GO 10000mAh 20W com Display Digital",
+    "store": "Loja Oficial i2GO · FULL",
+    "platform": "Mercado Livre",
+    "category": "Tecnologia",
+    "image": "assets/powerbank-i2go-oficial.jpg",
+    "imageAlt": "Foto oficial do anúncio Carregador Portátil Power Bank Turbo i2GO 10000mAh 20W",
+    "price": "R$ 89,91",
+    "oldPrice": "",
+    "discount": "67% OFF",
+    "shipping": "Frete grátis",
+    "rating": "4.8 ★ (5.584) · +10 mil vendidos",
+    "priceMeta": "10000mAh 20W · Display digital · preço Pix observado em 05/12/2026; sujeito à loja.",
+    "ready": true,
+    "links": {
+      "ig": "https://meli.la/2caSHjD",
+      "tt": "https://meli.la/1wrfYVz",
+      "sh": null
+    }
+  },
+  {
+    "id": "organizador-cabos-ml",
+    "featured": false,
+    "name": "Bolsa Organizadora de Cabos e Eletrônicos Extra Grande ECOMMIND",
+    "store": "Loja Oficial ECOMMIND · FULL",
+    "platform": "Mercado Livre",
+    "category": "Casa e organização",
+    "image": "assets/organizador-cabos-oficial.jpg",
+    "imageAlt": "Foto oficial do anúncio Bolsa Organizadora de Cabos Eletrônicos Extra Grande ECOMMIND",
+    "price": "R$ 31,65",
+    "oldPrice": "",
+    "discount": "16% OFF",
+    "shipping": "FULL",
+    "rating": "4.7 ★ (754) · +1 mil vendidos",
+    "priceMeta": "Mais vendido #1 em organizadores de cabos (observado em 05/12/2026; sujeito à loja).",
+    "ready": true,
+    "links": {
+      "ig": "https://meli.la/2PZU7Gj",
+      "tt": "https://meli.la/2oNyfEr",
+      "sh": null
+    }
+  },
+  {
+    "id": "balanca-mala-ml",
+    "featured": false,
+    "name": "Balança Digital Portátil de Mão para Mala até 50 kg",
+    "store": "MercadoLíder Gold · FULL",
+    "platform": "Mercado Livre",
+    "category": "Utilidades",
+    "image": "assets/balanca-oficial.jpg",
+    "imageAlt": "Foto oficial do anúncio Balança Digital Portátil de Mão para Mala até 50kg",
+    "price": "R$ 18,85",
+    "oldPrice": "",
+    "discount": "8% OFF no Pix",
+    "shipping": "FULL",
+    "rating": "4.8 ★ (410) · +1 mil vendidos",
+    "priceMeta": "Ideal para conferir o limite da bagagem antes do embarque (observado em 05/12/2026; sujeito à loja).",
+    "ready": true,
+    "links": {
+      "ig": "https://meli.la/1FS4oNb",
+      "tt": "https://meli.la/11x3y8U",
+      "sh": null
     }
   }
 ];
@@ -524,6 +624,7 @@ const rawSrc = (new URLSearchParams(location.search).get("src") || "ig").toLower
 const src = ["ig", "tt", "sh"].includes(rawSrc) ? rawSrc : "ig";
 const CHANNEL_LABELS = { ig: "IG", tt: "TT", sh: "SH" };
 let currentCategory = "Todos";
+let searchQuery = "";
 
 function isValidatedForChannel(item) {
   const url = item.links && item.links[src];
@@ -603,7 +704,12 @@ function renderCatalog(activeItems) {
     bar.appendChild(btn);
   }
 
-  const list = currentCategory === "Todos" ? activeItems : activeItems.filter(p => p.category === currentCategory);
+  const q = searchQuery.trim().toLowerCase();
+  const list = activeItems.filter(p => {
+    const catOk = currentCategory === "Todos" || p.category === currentCategory;
+    const qOk = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.store || "").toLowerCase().includes(q);
+    return catOk && qOk;
+  });
   grid.innerHTML = list.map(item => {
     const url = item.links[src];
     return `
@@ -642,6 +748,13 @@ function init() {
   document.getElementById("footerMeta").textContent = `@razielofertas · Canal: ${CHANNEL_LABELS[src]} · Publicidade | Links de afiliado oficiais`;
   renderFeatured(activeItems);
   renderCatalog(activeItems);
+  const input = document.getElementById("searchInput");
+  if (input) {
+    input.addEventListener("input", e => {
+      searchQuery = e.target.value || "";
+      renderCatalog(activeItems);
+    });
+  }
 }
 
 init();
